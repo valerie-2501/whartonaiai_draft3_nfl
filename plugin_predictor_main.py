@@ -299,7 +299,8 @@ class GridironMatchPredictor:
                 'Away/Team B': away_team,
                 'Projected Score': f"{proj_home:.1f} - {proj_away:.1f}",
                 'Predicted Spread (A)': round(pred_margin, 1),
-                'Win Prob (A)': f"{win_prob * 100:.1f}%"
+                'Win Prob (A)': f"{win_prob * 100:.1f}%",
+                'Total Score': f"{(proj_home + proj_away):.1f}",
             })
 
         return pd.DataFrame(predictions)
@@ -310,20 +311,23 @@ class GridironMatchPredictor:
 # =====================================================================
 # 1. Enter season-to-date team box-score stats for multiple teams
 cgl_teams = pd.DataFrame([
-    {'team': 'Austin Outlaws',     'ppg': 34.2, 'opp_ppg': 18.5, 'passer_rating': 112.4, 'opp_passer_rating': 79.1, 'ypp': 6.6, 'opp_ypp': 4.8, 'rush_ypc': 4.9, 'third_down_pct': 47.5, 'turnovers_pg': 0.9, 'opp_turnovers_pg': 1.8},
-    {'team': 'Chicago Ironmen',    'ppg': 27.8, 'opp_ppg': 16.2, 'passer_rating': 96.5,  'opp_passer_rating': 74.3, 'ypp': 5.8, 'opp_ypp': 4.4, 'rush_ypc': 5.1, 'third_down_pct': 43.0, 'turnovers_pg': 1.0, 'opp_turnovers_pg': 1.6},
-    {'team': 'Seattle Cascadia',   'ppg': 31.5, 'opp_ppg': 24.1, 'passer_rating': 108.9, 'opp_passer_rating': 95.0, 'ypp': 6.4, 'opp_ypp': 5.7, 'rush_ypc': 4.3, 'third_down_pct': 45.2, 'turnovers_pg': 1.3, 'opp_turnovers_pg': 1.4},
-    {'team': 'Boston Minutemen',   'ppg': 22.4, 'opp_ppg': 21.8, 'passer_rating': 88.2,  'opp_passer_rating': 86.4, 'ypp': 5.2, 'opp_ypp': 5.1, 'rush_ypc': 4.2, 'third_down_pct': 38.5, 'turnovers_pg': 1.2, 'opp_turnovers_pg': 1.3},
-    {'team': 'Atlanta Vipers',     'ppg': 26.0, 'opp_ppg': 29.5, 'passer_rating': 99.1,  'opp_passer_rating': 104.2,'ypp': 5.9, 'opp_ypp': 6.3, 'rush_ypc': 4.0, 'third_down_pct': 40.1, 'turnovers_pg': 1.7, 'opp_turnovers_pg': 1.1},
-    {'team': 'Denver Summit',      'ppg': 17.6, 'opp_ppg': 31.0, 'passer_rating': 76.4,  'opp_passer_rating': 107.8,'ypp': 4.6, 'opp_ypp': 6.5, 'rush_ypc': 3.7, 'third_down_pct': 33.2, 'turnovers_pg': 2.1, 'opp_turnovers_pg': 0.9},
+    {'team': 'Cincinnati Bengals',     'ppg': 28.8, 'opp_ppg': 20.4, 'passer_rating': 115.9, 'opp_passer_rating': 86.5, 'ypp': 6.1, 'opp_ypp': 5.5, 'rush_ypc': 3.8, 'third_down_pct': 50, 'turnovers_pg': 0.9, 'opp_turnovers_pg': 1.18},
+    {'team': 'Cleveland Browns',    'ppg': 18.3, 'opp_ppg': 21.5, 'passer_rating': 91.7,  'opp_passer_rating': 86.7, 'ypp': 5.1, 'opp_ypp': 5.1, 'rush_ypc': 3.8, 'third_down_pct': 35.1, 'turnovers_pg': 1.2, 'opp_turnovers_pg': 1.18},
+    {'team': 'Atlanta Falcons',   'ppg': 19.5, 'opp_ppg': 26.0, 'passer_rating': 72, 'opp_passer_rating': 99.4, 'ypp': 5.5, 'opp_ypp': 5.5, 'rush_ypc': 4.8, 'third_down_pct': 34.2, 'turnovers_pg': 2.1, 'opp_turnovers_pg': 1},
+    {'team': 'Detroit Lions',   'ppg': 29.4, 'opp_ppg': 23.3, 'passer_rating': 106.4,  'opp_passer_rating': 96.0, 'ypp': 7.4, 'opp_ypp': 5.2, 'rush_ypc': 4.8, 'third_down_pct': 41, 'turnovers_pg': 0.7, 'opp_turnovers_pg': 0.9},
+    {'team': 'Tampa Bay Buccaneers',     'ppg': 22.1, 'opp_ppg': 22.5, 'passer_rating': 73.8,  'opp_passer_rating': 81.6,'ypp': 5.0, 'opp_ypp': 5.5, 'rush_ypc': 5.2, 'third_down_pct': 39.2, 'turnovers_pg': 1.5, 'opp_turnovers_pg': 2.0},
+    {'team': 'LA Chargers',      'ppg': 16.2, 'opp_ppg': 27.4, 'passer_rating': 72.4,  'opp_passer_rating': 98.1,'ypp': 4.7, 'opp_ypp': 5.6, 'rush_ypc': 4.3, 'third_down_pct': 34.2, 'turnovers_pg': 2.0, 'opp_turnovers_pg': 1.4},
+    {'team': 'New Orleans Saints',      'ppg': 20.4, 'opp_ppg': 25.1, 'passer_rating': 86.1,  'opp_passer_rating': 97.5,'ypp': 4.7, 'opp_ypp': 5.5, 'rush_ypc': 3.7, 'third_down_pct': 42.8, 'turnovers_pg': 1.8, 'opp_turnovers_pg': 1},
+    {'team': 'Green Bay Packers',      'ppg': 21.7, 'opp_ppg': 22.5, 'passer_rating': 94.2,  'opp_passer_rating': 78.3,'ypp': 5.5, 'opp_ypp': 4.9, 'rush_ypc': 3.1, 'third_down_pct': 36.5, 'turnovers_pg': 1.6, 'opp_turnovers_pg': 1.9},
 ])
 
 predictor = GridironMatchPredictor()
 
 upcoming_slate = [
-    ('Chicago Ironmen', 'Austin Outlaws', False),    # Chicago at home vs Austin
-    ('Seattle Cascadia', 'Atlanta Vipers', False),   # Seattle at home vs Atlanta
-    ('Boston Minutemen', 'Denver Summit', True),     # Neutral site matchup
+    ('Cleveland Browns', 'Cincinnati Bengals', False),    
+    ('Atlanta Falcons', 'Detroit Lions', False),   
+    ('Tampa Bay Buccaneers', 'LA Chargers', False), 
+    ('New Orleans Saints', 'Green Bay Packers', False)
 ]
 
 print("--- UPCOMING MATCHUP PROJECTIONS ---")
