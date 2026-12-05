@@ -307,7 +307,7 @@ class GridironMatchPredictor:
 
 
 # =====================================================================
-# DEMONSTRATION: FICTIONAL "CONTINENTAL GRIDIRON LEAGUE" (CGL)
+# DEMONSTRATION: NFL WEEK 13
 # =====================================================================
 # 1. Enter season-to-date team box-score stats for multiple teams
 cgl_teams = pd.DataFrame([
