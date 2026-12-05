@@ -11,7 +11,7 @@ from xgboost import XGBRegressor
 class GridironMatchPredictor:
     """
     League-agnostic American football prediction engine combining:
-      1. Dynamic Elo ratings with autocorrelation-adjusted Margin-of-Victory multipliers
+      1. Dynamic Elo ratings for seasons with autocorrelation-adjusted Margin-of-Victory multipliers
       2. Opponent-adjusted box-score efficiency (Ridge SRS)
       3. Rolling EWMA box-score differentials & Football Pythagorean expectation
     """
